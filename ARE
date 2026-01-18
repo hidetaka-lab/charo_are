@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>チャロのアレルギー検査まとめ（フード&自然食材ガイド）</title>
+  <style>
+    :root{
+      --bg:#f6f8fb;
+      --card:#ffffff;
+      --text:#1f2937;
+      --muted:#6b7280;
+      --primary:#1e3a8a;
+      --good:#16a34a;
+      --warn:#f59e0b;
+      --bad:#dc2626;
+      --border:#e5e7eb;
+      --pill:#eef2ff;
+      --shadow:0 10px 25px rgba(0,0,0,.07);
+      --radius:14px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Noto Sans JP", "Hiragino Sans", "Yu Gothic UI", "Yu Gothic", sans-serif;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:var(--sans);
+      color:var(--text);
+      background:linear-gradient(180deg, #eef2ff 0%, var(--bg) 40%, var(--bg) 100%);
+    }
+    header{
+      padding:28px 18px 18px;
+      background:linear-gradient(135deg, var(--primary) 0%, #0b2a6a 100%);
+      color:#fff;
+    }
+    header .wrap{max-width:1100px;margin:0 auto}
+    header h1{margin:0 0 6px;font-size:22px}
+    header p{margin:0;color:rgba(255,255,255,.85);font-size:13px;line-height:1.5}
+    .container{max-width:1100px;margin:16px auto 60px;padding:0 14px}
+    .tabs{
+      display:flex;flex-wrap:wrap;gap:8px;
+      margin:14px 0 10px;
+    }
+    .tab{
+      border:1px solid rgba(255,255,255,.25);
+      background:rgba(255,255,255,.12);
+      color:#fff;
+      padding:10px 12px;
+      border-radius:10px;
+      cursor:pointer;
+      font-weight:700;
+      font-size:13px;
+      user-select:none;
+    }
+    .tab.active{background:#fff;color:var(--primary);border-color:#fff}
+    .panel{
+      display:none;
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:16px;
+    }
+    .panel.active{display:block}
+    .grid{
+      display:grid;
+      grid-template-columns:1fr;
+      gap:12px;
+    }
+    @media (min-width:900px){
+      .grid.two{grid-template-columns:1fr 1fr}
+      .grid.three{grid-template-columns:1fr 1fr 1fr}
+    }
+    .card{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      padding:14px;
+    }
+    .card h3{margin:0 0 10px;font-size:16px}
+    .card p{margin:6px 0;color:var(--muted);font-size:13px;line-height:1.6}
+    .pill{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:6px 10px;border-radius:999px;
+      background:var(--pill);
+      border:1px solid #dbeafe;
+      color:var(--primary);
+      font-weight:800;font-size:12px;
+      margin:4px 6px 0 0;
+    }
+    .badge{font-weight:900}
+    .good{color:var(--good)}
+    .warn{color:var(--warn)}
+    .bad{color:var(--bad)}
+    .mono{font-family:var(--mono)}
+    table{
+      width:100%;
+      border-collapse:collapse;
+      overflow:hidden;
+      border-radius:12px;
+      border:1px solid var(--border);
+      background:#fff;
+    }
+    th,td{
+      padding:10px 10px;
+      border-bottom:1px solid var(--border);
+      font-size:13px;
+      vertical-align:top;
+    }
+    th{background:#f3f4f6;text-align:left}
+    tr:last-child td{border-bottom:none}
+    .rank{
+      display:inline-block;
+      padding:3px 10px;border-radius:999px;
+      font-weight:900;font-size:12px;
+      border:1px solid var(--border);
+      background:#fff;
+    }
+    .rank.gg{border-color:#bbf7d0;background:#ecfdf5;color:var(--good)}
+    .rank.g{border-color:#bbf7d0;background:#f0fdf4;color:#15803d}
+    .rank.c{border-color:#fde68a;background:#fffbeb;color:#b45309}
+    .rank.ng{border-color:#fecaca;background:#fef2f2;color:var(--bad)}
+    .note{
+      background:#f8fafc;
+      border:1px dashed #cbd5e1;
+      border-radius:12px;
+      padding:12px;
+      font-size:13px;
+      color:#334155;
+      line-height:1.6;
+    }
+    .toc a{color:var(--primary);text-decoration:none;font-weight:800}
+    .toc a:hover{text-decoration:underline}
+    footer{
+      margin-top:14px;
+      color:#64748b;
+      font-size:12px;
+      text-align:center;
+      padding:18px 8px 30px;
+    }
+    .small{font-size:12px;color:var(--muted)}
+    .kpi{
+      display:flex;flex-wrap:wrap;gap:10px;margin-top:6px
+    }
+    .kpi .box{
+      flex:1;min-width:220px;
+      background:#fff;border:1px solid var(--border);
+      border-radius:14px;padding:12px;
+    }
+    .kpi .box .t{font-weight:900;color:var(--primary);font-size:13px}
+    .kpi .box .v{font-weight:900;font-size:18px;margin-top:2px}
+    .kpi .box .d{font-size:12px;color:var(--muted);margin-top:2px;line-height:1.5}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>🐾 チャロのアレルギー検査まとめ（フード & 自然食材ガイド）</h1>
+      <p>
+        アレルギー検査結果を踏まえて「食べて良い市販フード」「安全な自然食材」「おすすめできないフード」を理由付きで整理した個別ガイドです。<br/>
+        ※最終判断は必ず主治医の指示を優先してください（本ページは家庭内の整理資料）。
+      </p>
+      <div class="tabs" role="tablist" aria-label="tabs">
+        <div class="tab active" data-tab="t1" role="tab" aria-selected="true">要点（検査結果）</div>
+        <div class="tab" data-tab="t2" role="tab" aria-selected="false">食べて良い市販フード</div>
+        <div class="tab" data-tab="t3" role="tab" aria-selected="false">安全な自然食材</div>
+        <div class="tab" data-tab="t4" role="tab" aria-selected="false">おすすめできない</div>
+        <div class="tab" data-tab="t5" role="tab" aria-selected="false">使い方（運用）</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Panel 1 -->
+    <section class="panel active" id="t1" role="tabpanel">
+      <div class="grid two">
+        <div class="card">
+          <h3>検査結果の要点（食物）</h3>
+
+          <div class="pill"><span class="badge bad">要回避</span> 小麦：疑陽性</div>
+          <p class="mono">Tri a 19 = 26.35 ng/mL（疑陽性） / Tri a 18 = 26.35 ng/mL（疑陽性）</p>
+
+          <div class="pill"><span class="badge bad">要注意</span> 米：境界（陰性〜疑陽性）</div>
+          <p class="mono">Ory s 1 = 24.28（陰性） / 25.90 ng/mL（疑陽性）</p>
+
+          <div class="pill"><span class="badge warn">注意</span> 牛乳・牛由来：疑陽性</div>
+          <p class="mono">Bos d 4 = 26.06 ng/mL（疑陽性） / Bos d 5 = 26.53 ng/mL（疑陽性）</p>
+
+          <div class="pill"><span class="badge good">安全</span> サーモン：全項目陰性</div>
+          <p class="mono">Sal s（複数項目）すべて陰性域（例：18.91〜23.88 ng/mL）</p>
+
+          <div class="pill"><span class="badge good">安全</span> タラ（白身魚）：全項目陰性</div>
+          <p class="mono">Gad m（複数項目）すべて陰性域（例：17.40〜23.17 ng/mL）</p>
+
+          <div class="pill"><span class="badge good">安全</span> 卵：主要項目陰性</div>
+          <p class="mono">Gal d 1=21.99 / Gal d 2=22.77 / Gal d 3=22.68 / Gal d 4=22.55 / Gal d 5=19.15（すべて陰性）</p>
+
+          <div class="note" style="margin-top:10px">
+            <b>ポイント：</b> チャロちゃんの場合「穀物（特に玄米・オーツ・大麦など）が主原料に来るフード」は、境界値や交差反応の観点から “リスクを増やしやすい” ため、原則避ける方針が安全です。
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>検査結果の要点（環境）</h3>
+          <p>皮膚・耳の症状は「食物」以外（ダニ・マラセチア等）も影響しやすいので、食事はできるだけ “確実に安全なもの” に寄せて、変数を減らすのが有利です。</p>
+
+          <div class="kpi">
+            <div class="box">
+              <div class="t">ダニ（非常に高い）</div>
+              <div class="v mono">Der p 21 = 769.41</div>
+              <div class="d">ハウスダストダニ系。環境対策（掃除・寝具管理）と併走が重要。</div>
+            </div>
+            <div class="box">
+              <div class="t">貯蔵ダニ系（非常に高い）</div>
+              <div class="v mono">Blot 5 = 700.59</div>
+              <div class="d">保管（密閉・低温・小分け）や開封後管理もポイント。</div>
+            </div>
+            <div class="box">
+              <div class="t">マラセチア（非常に高い）</div>
+              <div class="v mono">Mala s 9 = 438.14</div>
+              <div class="d">耳・皮膚の脂質/湿度管理、必要なら治療と併走。</div>
+            </div>
+          </div>
+
+          <div class="note" style="margin-top:10px">
+            <b>ポイント：</b> フード選びは「アレルゲン回避」だけでなく、環境アレルゲン対策とセットで考えると再発しにくいです。
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:12px">
+        <h3>評価ルール（このガイド内）</h3>
+        <div class="grid three">
+          <div class="note"><span class="rank gg">◎◎ 最推奨</span><br/>検査で陰性確認済みの主要原材料で構成。主食として安定。</div>
+          <div class="note"><span class="rank g">◎ 推奨</span><br/>陰性〜低リスク。日常で使いやすい。</div>
+          <div class="note"><span class="rank c">△ 条件付き</span><br/>境界値・未検査・交差反応の懸念あり。少量/短期で観察前提。</div>
+          <div class="note"><span class="rank ng">✕ 非推奨</span><br/>疑陽性/交差反応/主原料にリスク食材。避ける方が安全。</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Panel 2 -->
+    <section class="panel" id="t2" role="tabpanel">
+      <div class="card">
+        <h3>チャロが食べて良い市販フード（結論）</h3>
+        <p>
+          市販フードは、これまでの検討から <b>オソピュア（グレインフリー：サーモン＆ガルバンゾー）</b>を主軸にするのが最も安全側です。<br/>
+          理由は「サーモンの検査が陰性で確度が高い」＋「穀物（小麦/大麦/オーツ/玄米）を主原料にしない」ためです。
+        </p>
+      </div>
+
+      <div class="card" style="margin-top:12px">
+        <h3>推奨フード一覧（市販）</h3>
+        <table>
+          <thead>
+            <tr>
+              <th style="width:18%">分類</th>
+              <th style="width:26%">フード</th>
+              <th style="width:16%">評価</th>
+              <th>理由（検査/原材料方針）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>主食（メイン）</td>
+              <td>オソピュア<br/><span class="small">グレインフリー：サーモン＆ガルバンゾー</span></td>
+              <td><span class="rank gg">◎◎ 最推奨</span></td>
+              <td>
+                サーモンは陰性で根拠が強い（Sal s系が陰性域）。<br/>
+                グレインフリーで小麦・オーツ・玄米など「穀物主原料」を回避できる。
+              </td>
+            </tr>
+            <tr>
+              <td>代替（例）</td>
+              <td>魚＋ポテト系（限定原材料）</td>
+              <td><span class="rank c">△ 条件付き</span></td>
+              <td>
+                「魚が主タンパク」で「穀物が主原料に来ない」設計なら候補。<br/>
+                ただし製品ごとに原材料順位が違うため都度チェックが必要。
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="note" style="margin-top:12px">
+          <b>補足：</b> 「穀物が入っている＝即NG」ではなく、<u>主原料に玄米/オーツ/大麦が来る設計</u>が特に不利です（チャロちゃんは米が境界、穀物交差の懸念があるため）。
+        </div>
+      </div>
+    </section>
+
+    <!-- Panel 3 -->
+    <section class="panel" id="t3" role="tabpanel">
+      <div class="card">
+        <h3>安全な自然食材（トッピング/手作り素材）</h3>
+        <p>検査で根拠があるもの・一般的に低リスクで、チャロちゃんの方針（穀物主原料を避ける）に合う素材をまとめます。</p>
+      </div>
+
+      <div class="card" style="margin-top:12px">
+        <h3>自然食材リスト（理由付き）</h3>
+        <table>
+          <thead>
+            <tr>
+              <th style="width:24%">食材</th>
+              <th style="width:18%">評価</th>
+              <th style="width:30%">根拠（検査の数値）</th>
+              <th>コメント（実務）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>サーモン（シャケ）</td>
+              <td><span class="rank gg">◎◎ 最推奨</span></td>
+              <td class="mono">Sal s 系：陰性域（例 18.91〜23.88）</td>
+              <td>茹で/蒸しでOK。脂が多い時は量を控えめに。</td>
+            </tr>
+            <tr>
+              <td>白身魚（例：タラ）</td>
+              <td><span class="rank g">◎ 推奨</span></td>
+              <td class="mono">Gad m 系：陰性域（例 17.40〜23.17）</td>
+              <td>サーモンに飽きた時のローテ候補。</td>
+            </tr>
+            <tr>
+              <td>卵（しっかり加熱）</td>
+              <td><span class="rank g">◎ 推奨</span></td>
+              <td class="mono">Gal d 1〜5：すべて陰性</td>
+              <td>初回は少量（卵黄少し）→問題なければ全卵へ。</td>
+            </tr>
+            <tr>
+              <td>にんじん</td>
+              <td><span class="rank g">◎ 推奨</span></td>
+              <td class="mono">Dau c 1 = 22.79（陰性）</td>
+              <td>茹でて細かく。繊維は便で調整。</td>
+            </tr>
+            <tr>
+              <td>さつまいも</td>
+              <td><span class="rank g">◎ 推奨</span></td>
+              <td>未検査項目（一般に低アレルゲン）</td>
+              <td>蒸し/茹で。与えすぎると便が緩むことあり。</td>
+            </tr>
+            <tr>
+              <td>じゃがいも</td>
+              <td><span class="rank g">◎ 推奨</span></td>
+              <td>未検査項目（一般に低アレルゲン）</td>
+              <td>必ず加熱。芽・緑化部分はNG。</td>
+            </tr>
+            <tr>
+              <td>白菜・キャベツ・ブロッコリー</td>
+              <td><span class="rank g">◎ 推奨</span></td>
+              <td>未検査項目（一般に低リスク）</td>
+              <td>加熱して消化性を上げる（特にブロッコリー）。</td>
+            </tr>
+            <tr>
+              <td>バナナ</td>
+              <td><span class="rank c">△ 条件付き</span></td>
+              <td>未検査項目（少量から）</td>
+              <td>完熟少量。糖質なのでトッピング程度。</td>
+            </tr>
+            <tr>
+              <td>白米（精白米）</td>
+              <td><span class="rank c">△ 条件付き</span></td>
+              <td class="mono">Ory s 1 = 25.90（疑陽性）/ 24.28（陰性）</td>
+              <td>玄米は避ける。白米でも「少量・様子見」が安全。</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="note" style="margin-top:12px">
+          <b>大事な考え方：</b> 自然食材は「安全でも与え過ぎると別の問題（下痢/膵臓負担/体重増）」が出ます。<br/>
+          トッピングは “主食の栄養設計を壊さない量” を基本にしてください。
+        </div>
+      </div>
+    </section>
+
+    <!-- Panel 4 -->
+    <section class="panel" id="t4" role="tabpanel">
+      <div class="card">
+        <h3>おすすめできないフード/食材（理由付き）</h3>
+        <p>これまで確認した「Verusの穀物系」や「玄米・オーツ・大麦が主原料のもの」は、チャロちゃんの検査値（米の境界、小麦疑陽性）と方針上、避ける方が安全です。</p>
+      </div>
+
+      <div class="card" style="margin-top:12px">
+        <h3>非推奨：理由の整理</h3>
+        <table>
+          <thead>
+            <tr>
+              <th style="width:28%">対象</th>
+              <th style="width:16%">評価</th>
+              <th>理由（検査・設計）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>小麦（小麦粉/グルテンを含むもの）</td>
+              <td><span class="rank ng">✕ 非推奨</span></td>
+              <td class="mono">
+                Tri a 19 = 26.35（疑陽性） / Tri a 18 = 26.35（疑陽性）
+              </td>
+            </tr>
+            <tr>
+              <td>玄米が主原料のフード/サプリ</td>
+              <td><span class="rank ng">✕ 非推奨</span></td>
+              <td>
+                米アレルゲンが境界（<span class="mono">Ory s 1 = 25.90 疑陽性</span>）。<br/>
+                玄米は外皮が残り、白米より負荷になりやすい方針。
+              </td>
+            </tr>
+            <tr>
+              <td>オーツ麦が主原料のフード</td>
+              <td><span class="rank ng">✕ 非推奨</span></td>
+              <td>
+                <span class="mono">Ave s = 24.77</span>で陰性域だが境界に近い。<br/>
+                さらに穀物比率が上がると原因切り分けが難しくなる。
+              </td>
+            </tr>
+            <tr>
+              <td>大麦を含むフード</td>
+              <td><span class="rank ng">✕ 非推奨</span></td>
+              <td>
+                小麦が疑陽性のため、穀物交差の観点で避ける方針が安全。
+              </td>
+            </tr>
+            <tr>
+              <td>牛乳・乳製品（牛由来）</td>
+              <td><span class="rank ng">✕ 非推奨</span></td>
+              <td class="mono">Bos d 4 = 26.06（疑陽性） / Bos d 5 = 26.53（疑陽性）</td>
+            </tr>
+            <tr>
+              <td>Verus：Chicken/Oats/Brown Rice 系</td>
+              <td><span class="rank ng">✕ 非推奨</span></td>
+              <td>オーツ＋玄米が主原料設計のため、チャロちゃんの方針と逆方向。</td>
+            </tr>
+            <tr>
+              <td>Verus：Lamb/Oats/Brown Rice 系</td>
+              <td><span class="rank ng">✕ 非推奨</span></td>
+              <td>オーツ＋玄米が主原料設計。さらに穀物が追加される構成の例もある。</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="note" style="margin-top:12px">
+          <b>補足：</b> 「ラムだから安全」「チキンだから危険」という単純な話ではなく、<u>穀物（玄米・オーツ等）の“順位”と“比率”</u>が実務的に大きいです。
+        </div>
+      </div>
+    </section>
+
+    <!-- Panel 5 -->
+    <section class="panel" id="t5" role="tabpanel">
+      <div class="card">
+        <h3>運用のコツ（失敗しにくい進め方）</h3>
+        <div class="grid two">
+          <div class="note">
+            <b>1) 基本形（いちばん安定）</b><br/>
+            ・主食：オソピュア（サーモン＆ガルバンゾー）固定<br/>
+            ・トッピング：サーモン / さつまいも / にんじん / 白身魚 を少量ローテ<br/>
+            ・新規導入は「1つずつ」「3〜7日観察」
+          </div>
+          <div class="note">
+            <b>2) 症状が出た時の切り分け</b><br/>
+            ・食材を増やしすぎない（原因が追えなくなる）<br/>
+            ・耳/皮膚/便の変化をメモ（時間軸が重要）<br/>
+            ・環境（寝具・掃除・湿度）も同時にチェック
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:12px">
+        <h3>チェックリスト（毎回）</h3>
+        <table>
+          <thead>
+            <tr>
+              <th style="width:26%">観察項目</th>
+              <th style="width:37%">OKの目安</th>
+              <th>注意サイン</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>皮膚（かゆみ）</td>
+              <td>普段通り、掻く頻度が増えない</td>
+              <td>耳・顔・足先を急に掻く、赤みが増える</td>
+            </tr>
+            <tr>
+              <td>耳（汚れ/臭い）</td>
+              <td>においが強くならない、汚れが増えない</td>
+              <td>急にベタつく、黒い耳垢、強い臭い</td>
+            </tr>
+            <tr>
+              <td>便</td>
+              <td>成形・回数が普段通り</td>
+              <td>軟便/下痢、粘液、回数増</td>
+            </tr>
+            <tr>
+              <td>食欲/元気</td>
+              <td>普段通り</td>
+              <td>嘔吐、元気低下、食欲低下</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="note" style="margin-top:12px">
+          <b>免責：</b> このページは検査結果と原材料情報を家庭用に整理したものです。症状が強い場合や悪化が続く場合は、食事調整だけでなく診察・治療を優先してください。
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>作成：チャロちゃん用 食事ガイド（家庭内整理）</div>
+      <div class="small">※検査値は検査報告書の該当項目（ng/mL）をそのまま記載しています。</div>
+    </footer>
+  </main>
+
+  <script>
+    const tabs = document.querySelectorAll('.tab');
+    const panels = document.querySelectorAll('.panel');
+
+    function activate(id){
+      panels.forEach(p => p.classList.toggle('active', p.id === id));
+      tabs.forEach(t => {
+        const isActive = t.dataset.tab === id;
+        t.classList.toggle('active', isActive);
+        t.setAttribute('aria-selected', isActive ? 'true' : 'false');
+      });
+      window.scrollTo({top: 0, behavior: 'smooth'});
+    }
+
+    tabs.forEach(t => {
+      t.addEventListener('click', () => activate(t.dataset.tab));
+    });
+  </script>
+</body>
+</html>
